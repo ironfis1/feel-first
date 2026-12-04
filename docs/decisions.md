@@ -724,6 +724,14 @@ Decision: next goes to 16.4.6, the latest 16.4.x patch, pinned exactly in packag
 Why: Scott's security upgrade handoff of 2026-11-21. Closing a critical advisory on the deployed app comes before any other M6 work.
 Spec reference: none (dependency versions and response headers are outside the spec); D-083 (the CSP that forbids eval).
 
+### D-085: npm overrides for Stryker's minimatch and typed-rest-client's qs
+Date: 2026-12-04
+Decided by: Scott (fix brief docs/fixes/2026-12-04-sec01-sec17.md)
+Question: security-check deep lane #16 reported twelve moderate and low SEC-01 advisories in devDependencies: @vitest/mocker 4.1.11, fast-uri 3.1.8, minimatch 10.2.6 and qs 6.15.1. vitest, fast-uri and typescript-eslint have fixed releases. Stryker's newest release (10.1.1) still pins minimatch ~10.2.4 and typed-rest-client ~2.3.0, which pins qs 6.15.1, so no Stryker release fixes those two.
+Decision: vitest and @vitest/coverage-v8 go to ^4.1.12, fast-uri to 3.1.9 and typescript-eslint to 8.74.0 (lockfile only). package.json gains two scoped npm overrides: minimatch ^11.0.8 under @stryker-mutator/core, and qs ^6.16.1 under typed-rest-client. No dependencies entry changes.
+Why: no Stryker release fixes these advisories, and every affected package is dev only, so nothing ships in the app. The overrides are scoped to those two parents so nothing else changes. Remove them once Stryker ships with fixed versions.
+Spec reference: none (dependency versions are outside the spec); D-084 (previous security upgrade).
+
 ## Open questions
 
 Add new questions here as they come up, in the same format as the decisions above.
